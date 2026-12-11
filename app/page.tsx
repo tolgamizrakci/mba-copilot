@@ -1030,6 +1030,23 @@ export default function Home() {
 
           {/* Input */}
           <div className="border-t border-slate-200 bg-white p-4">
+            <div className="max-w-3xl mx-auto mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Study mode">
+              <span className="text-sm font-semibold text-slate-700">Study mode</span>
+              {[
+                ['Review a concept', 'Explain one important concept from the selected materials. Give a concrete example and cite the source.'],
+                ['Quiz me', 'Ask me one practice question based on the selected materials. Wait for my answer before giving feedback or revealing the solution.'],
+              ].map(([label, prompt]) => (
+                <button
+                  key={label}
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => setInput(prompt)}
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-columbia-50 disabled:opacity-50"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-3">
               <input
                 type="text"
